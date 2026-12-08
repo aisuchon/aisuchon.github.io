@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>นโยบายความเป็นส่วนตัว · NHCO document intake</title>
+<style>
+  :root { color-scheme: light dark; --fg: #1f2328; --muted: #59636e; --bg: #ffffff; --line: #d1d9e0; --accent: #0b6e4f; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e6edf3; --muted: #9198a1; --bg: #0d1117; --line: #3d444d; --accent: #3fb98a; } }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 17px/1.7 "Sarabun", "Noto Sans Thai", "Leelawadee UI", "Thonburi", system-ui, sans-serif; }
+  main { max-width: 42rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  h1 { font-size: 1.6rem; line-height: 1.3; margin: 0 0 .25rem; }
+  .sub { color: var(--muted); margin: 0 0 2rem; }
+  h2 { font-size: 1.1rem; margin: 2rem 0 .4rem; }
+  ul { padding-left: 1.3rem; }
+  a { color: var(--accent); overflow-wrap: anywhere; }
+  code { font-size: .9em; overflow-wrap: anywhere; }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 3rem 0 2rem; }
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>นโยบายความเป็นส่วนตัว</h1>
+  <p class="sub">NHCO document intake · มีผลบังคับใช้ตั้งแต่วันที่ 8 ธันวาคม 2569</p>
+
+  <h2>1. ข้อมูลที่เข้าถึง</h2>
+  <p>ระบบเข้าถึงเฉพาะไฟล์ใน Google Drive และข้อมูลใน Google Sheets ของบัญชีเจ้าของระบบเท่านั้น โดยขอสิทธิ์ (scope) 2 รายการ:</p>
+  <ul>
+    <li><code>https://www.googleapis.com/auth/drive</code> สำหรับอ่าน เปลี่ยนชื่อ ย้าย และบันทึกไฟล์เอกสาร</li>
+    <li><code>https://www.googleapis.com/auth/spreadsheets</code> สำหรับบันทึกทะเบียนเอกสารใน Google Sheet</li>
+  </ul>
+  <p>ระบบทำงานเฉพาะกับ folder "NHCO เอกสาร" และ Google Sheet "ทะเบียนเอกสาร NHCO" ไม่เข้าถึงข้อมูลของผู้ใช้อื่น</p>
+
+  <h2>2. วัตถุประสงค์</h2>
+  <p>ใช้ข้อมูลเพื่ออัปโหลด จัดเก็บ และลงทะเบียนเอกสารของ NHCO เท่านั้น ได้แก่ อ่านเนื้อหาเอกสารเพื่อจัดทำข้อมูลอธิบายเอกสาร (metadata) จัดหมวดหมู่ เปลี่ยนชื่อและย้ายไฟล์ไปยัง folder ที่จัดหมวดแล้ว และบันทึกรายการเอกสารลงใน Google Sheet</p>
+
+  <h2>3. ผู้ให้บริการที่ใช้ประมวลผล</h2>
+  <p>เพื่อจัดทำ metadata ระบบส่งเนื้อหาบางส่วนของเอกสาร (เช่น หน้าแรก ๆ) ไปให้ Claude ของ Anthropic อ่านและสรุป และระบบทำงานบน GitHub Actions ของ GitHub ผู้ให้บริการเหล่านี้ประมวลผลข้อมูลเพื่อให้ระบบทำงานตามวัตถุประสงค์ข้างต้นเท่านั้น</p>
+
+  <h2>4. การจัดเก็บข้อมูลรับรอง</h2>
+  <p>OAuth refresh token เก็บเป็น GitHub Actions secret ซึ่งเข้ารหัสและไม่เปิดเผยต่อสาธารณะ ไม่มีการบันทึก token ลงในโค้ด ไฟล์ หรือ log</p>
+
+  <h2>5. การไม่ขายและไม่แชร์ข้อมูล</h2>
+  <p>ระบบไม่ขายข้อมูล ไม่แชร์ข้อมูลให้บุคคลที่สาม (นอกเหนือจากผู้ให้บริการในข้อ 3 ที่จำเป็นต่อการทำงานของระบบ) และไม่ใช้ข้อมูลเพื่อการโฆษณา</p>
+
+  <h2>6. การปฏิบัติตามนโยบายของ Google</h2>
+  <p>การใช้และการส่งต่อข้อมูลที่ได้รับจาก Google API เป็นไปตาม <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a> รวมถึงข้อกำหนด Limited Use</p>
+
+  <h2>7. การเพิกถอนสิทธิ์</h2>
+  <p>เจ้าของบัญชีเพิกถอนสิทธิ์การเข้าถึงของระบบได้ทุกเมื่อที่ <a href="https://myaccount.google.com/permissions">https://myaccount.google.com/permissions</a> เมื่อเพิกถอนแล้วระบบจะเข้าถึง Google Drive และ Google Sheets ไม่ได้อีก</p>
+
+  <h2>8. ติดต่อ</h2>
+  <p><a href="mailto:aisuchon@gmail.com">aisuchon@gmail.com</a></p>
+
+  <hr>
+
+  <h1 lang="en">Privacy Policy (English summary)</h1>
+  <div lang="en">
+    <p class="sub">NHCO document intake · Effective date: December 8, 2026</p>
+    <ul>
+      <li><strong>Data accessed:</strong> only files in Google Drive and data in Google Sheets of the system owner's account, using the <code>drive</code> and <code>spreadsheets</code> scopes.</li>
+      <li><strong>Purpose:</strong> solely to upload, store, and register NHCO documents: reading document content to create metadata, organizing and renaming files, and recording them in a Google Sheet.</li>
+      <li><strong>Processors:</strong> parts of document content are sent to Anthropic's Claude to create metadata; the system runs on GitHub Actions. They process data only to provide this function.</li>
+      <li><strong>Credentials:</strong> the OAuth refresh token is stored as an encrypted GitHub Actions secret and is never made public.</li>
+      <li><strong>No selling or sharing:</strong> data is not sold, not shared with third parties beyond the processors above, and not used for advertising.</li>
+      <li><strong>Google policy:</strong> use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</li>
+      <li><strong>Revoking access:</strong> at <a href="https://myaccount.google.com/permissions">https://myaccount.google.com/permissions</a>.</li>
+      <li><strong>Contact:</strong> <a href="mailto:aisuchon@gmail.com">aisuchon@gmail.com</a></li>
+    </ul>
+  </div>
+
+  <footer><a href="index.html">NHCO document intake</a> · aisuchon@gmail.com</footer>
+</main>
+</body>
+</html>
